@@ -6,7 +6,7 @@ Five agent skills for software development, design, and writing.
 | --- | --- |
 | [choose-web-3d-renderer](skills/choose-web-3d-renderer/SKILL.md) | Choose a renderer for an interactive browser scene or assess a proposed migration. |
 | [orchestrate](skills/orchestrate/SKILL.md) | Delegate independent coding tasks and verify the combined result. |
-| [orwell-writing](skills/orwell-writing/SKILL.md) | Draft and edit plain English using Orwell’s rules and Simplified Technical English principles. |
+| [orwell-writing](skills/orwell-writing/SKILL.md) | Apply Orwell’s rules to draft clearer prose or edit a passage while preserving the author’s voice. |
 | [test-audit](skills/test-audit/SKILL.md) | Assess which regressions a test detects and whether to retain, repair, combine, or remove it. |
 | [typography-scale](skills/typography-scale/SKILL.md) | Choose a starting type scale and check it against real copy at the narrowest supported width. |
 
