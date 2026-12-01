@@ -1,0 +1,4 @@
+interface:
+  display_name: "Typography Scale"
+  short_description: "Choose and verify a starting type scale"
+  default_prompt: "Use $typography-scale to choose a starting type scale for this project."

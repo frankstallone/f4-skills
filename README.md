@@ -1,0 +1,32 @@
+# f4-skills
+
+Five agent skills for software development, design, and writing.
+
+| Skill | Use it to |
+| --- | --- |
+| [choose-web-3d-renderer](skills/choose-web-3d-renderer/SKILL.md) | Choose a renderer for an interactive browser scene or assess a proposed migration. |
+| [orchestrate](skills/orchestrate/SKILL.md) | Delegate independent coding tasks and verify the combined result. |
+| [orwell-writing](skills/orwell-writing/SKILL.md) | Draft and edit plain English using Orwell’s rules and Simplified Technical English principles. |
+| [test-audit](skills/test-audit/SKILL.md) | Assess which regressions a test detects and whether to retain, repair, combine, or remove it. |
+| [typography-scale](skills/typography-scale/SKILL.md) | Choose a starting type scale and check it against real copy at the narrowest supported width. |
+
+## Install
+
+```sh
+git clone https://github.com/frankstallone/f4-skills.git
+cd f4-skills
+./install.sh
+```
+
+Keep the checkout where you installed it. The installer links each skill from
+`~/.agents/skills/<name>` to the checkout and from `~/.claude/skills/<name>`
+to the shared link. It stops if a destination already belongs to another entry.
+To install one skill, create the same two links for that skill alone.
+
+Run `git pull --ff-only` in the checkout to update the installed skills. Rerun
+`./install.sh` after pulling a newly added skill.
+
+## Credits
+
+The [test-audit notice](skills/test-audit/LICENSE) credits the OpenClaw Foundation.
+The [orchestrate notice](skills/orchestrate/LICENSE) credits Eric Provencher.

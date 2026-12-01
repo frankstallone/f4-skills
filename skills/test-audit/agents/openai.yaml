@@ -1,0 +1,4 @@
+interface:
+  display_name: "Test Audit"
+  short_description: "Assess test value and preserve useful coverage"
+  default_prompt: "Use $test-audit to audit this test suite and report evidence-backed improvements."
