@@ -5,6 +5,7 @@ Agent skills for software development, design, and writing.
 | Skill | Use it to |
 | --- | --- |
 | [choose-web-3d-renderer](skills/choose-web-3d-renderer/SKILL.md) | Choose a renderer for an interactive browser scene or assess a proposed migration. |
+| [design-logo-mark](skills/design-logo-mark/SKILL.md) | Create or refine a brand symbol and check what makes it recognizable at its smallest intended size. |
 | [land-pr](skills/land-pr/SKILL.md) | Open a pull request, merge when CI passes, and update the local target branch. |
 | [orchestrate](skills/orchestrate/SKILL.md) | Delegate independent coding tasks and verify the combined result. |
 | [orwell-writing](skills/orwell-writing/SKILL.md) | Apply Orwell’s rules to draft clearer prose or edit a passage while preserving the author’s voice. |
