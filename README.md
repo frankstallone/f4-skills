@@ -8,7 +8,7 @@ Agent skills for software development, design, and writing.
 | [design-engineering](skills/design-engineering/SKILL.md) | Build and review product interfaces using the project’s components and the tasks people perform. |
 | [design-logo-mark](skills/design-logo-mark/SKILL.md) | Create or refine a brand symbol and check what makes it recognizable at its smallest intended size. |
 | [land-pr](skills/land-pr/SKILL.md) | Open a pull request, merge when CI passes, and update the local target branch. |
-| [model-state-machines](skills/model-state-machines/SKILL.md) | Trace implicit states and transitions to source lines and check safety and progress with TLA+ and TLC. |
+| [model-state-machines](skills/model-state-machines/SKILL.md) | Trace implicit state machines to source lines or set up repeatable local checks with TLA+ and EveryState. |
 | [orchestrate](skills/orchestrate/SKILL.md) | Delegate independent coding tasks and verify the combined result. |
 | [orwell-writing](skills/orwell-writing/SKILL.md) | Apply Orwell’s rules to draft clearer prose or edit a passage while preserving the author’s voice. |
 | [preview-social-image](skills/preview-social-image/SKILL.md) | Create or review social card artwork, [compare link previews](skills/preview-social-image/LINK-PREVIEWS.md) in light and dark themes, or check a profile banner’s crop. |

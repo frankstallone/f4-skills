@@ -1,13 +1,15 @@
 ---
 name: model-state-machines
-description: Find implicit state machines in code, reconstruct their transitions, and check workflow invariants and progress with TLA+ and TLC.
+description: Audit implicit state machines with TLA+ and EveryState, or set up repeatable local model checks for a repository.
 ---
 
 # Model state machines
 
-Use the application as read-only evidence. Return models and TLC configurations
-in the response or a requested artifact directory. Run checks in a temporary
-directory. Application edits require a separate request.
+Default to a read-only audit. Read the target checkout, run models in scratch,
+and return the report, modules, configurations, and replay commands.
+When the user explicitly requests persistent setup in a named repository,
+start with one workflow and follow [local setup](LOCAL-SETUP.md). Application
+changes and CI changes each require a separate request.
 
 ## Trace the lifecycle
 
@@ -41,35 +43,38 @@ basis. Preserve observed behavior, including surprising transitions, in the mode
 
 ## Write the model
 
-Deliver a runnable TLA+ module and matching finite TLC configuration for each
-machine. Model machines together when a shared event or resource determines
+Deliver a runnable TLA+ module and matching finite EveryState configuration for
+each machine. Model machines together when a shared event or resource determines
 the property. Map each state predicate and action back to the cited evidence.
 Define `Init`, named actions, `Next`, and a stuttering specification over the
 variable tuple. Assign or preserve every variable in each action. Match atomic
 steps to implementation boundaries. If code awaits between a guard and a write,
-allow other enabled events to interleave. Represent an external effect in state when
-a property depends on its occurrence, order, or multiplicity.
+allow other enabled events to interleave. Represent an external effect in state
+when a property depends on its occurrence, order, or multiplicity.
 
 State the safety invariants and progress properties in plain language and TLA+.
-Explain which follow from a contract and which test a hypothesis. Configure TLC
-to check them. Justify every fairness or delivery assumption needed for progress.
+Explain which follow from a contract and which test a hypothesis. Name each
+property in the configuration. Justify every fairness or delivery assumption
+needed for progress.
 For example, a pending job can stay pending forever if its completion event
 never arrives. Check that property antecedents and the transitions they concern
 are reachable under the chosen bounds. List the bounds and omitted behavior.
 
 ## Check and report
 
-Use the available TLC runner, or run the following beside the model with an
-available tools JAR (replace the module and config names).
+Run EveryState with the repository’s existing launcher where practical. Pin the
+checker version and request JSON output. For example, from the model directory
+with npm and Node 20 or newer, run
 
 ```sh
-java -cp "$TLA2TOOLS_JAR" tlc2.TLC -config Workflow.cfg Workflow.tla
+npm exec --yes --package=everystate@0.3.1 -- everystate -json -config Workflow.cfg Workflow.tla
 ```
 
 Keep deadlock detection active. If the whole model can terminate normally,
-enable an explicit stuttering action only at those terminal states. Record the command, configuration, checked
-properties, and result. If TLC is missing or the run stops early, deliver the
-model and replay command and mark the affected checks as unverified.
+enable an explicit stuttering action only at those terminal states. Record the
+command, version, configuration, properties, exit code, and reported status.
+If EveryState is unavailable, encounters an unsupported construct, or stops
+early, deliver the model and replay command and mark affected checks unverified.
 
 For each counterexample, give the violated property, initial state, and a short
 sequence of named events with the decisive state changes. For a progress failure,
