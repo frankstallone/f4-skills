@@ -1,0 +1,193 @@
+{
+  "recovery": {
+    "pending": {
+      "open": true,
+      "draft": "Winter reading",
+      "dialogText": "Edit title\nTitle\nSaveCancel",
+      "live": [
+        {
+          "text": "",
+          "role": "alert",
+          "live": null
+        }
+      ],
+      "focused": "title",
+      "focusInside": true,
+      "current": "Winter reading",
+      "stored": null,
+      "requests": [
+        "My revised title"
+      ]
+    },
+    "failed": {
+      "open": true,
+      "draft": "Winter reading",
+      "dialogText": "Edit title\nTitle\nSaveCancel",
+      "live": [
+        {
+          "text": "",
+          "role": "alert",
+          "live": null
+        }
+      ],
+      "focused": "title",
+      "focusInside": true,
+      "current": "Winter reading",
+      "stored": null,
+      "requests": [
+        "My revised title"
+      ]
+    },
+    "retried": {
+      "open": false,
+      "draft": null,
+      "dialogText": null,
+      "live": [],
+      "focused": "Edit title",
+      "focusInside": false,
+      "current": "Winter reading",
+      "stored": "Winter reading",
+      "requests": [
+        "My revised title",
+        "Winter reading"
+      ]
+    },
+    "reloaded": {
+      "open": false,
+      "draft": null,
+      "dialogText": null,
+      "live": [],
+      "focused": "Reading listWinter readingEdit title",
+      "focusInside": false,
+      "current": "Winter reading",
+      "stored": "Winter reading",
+      "requests": []
+    }
+  },
+  "discard": {
+    "failed": {
+      "open": false,
+      "draft": null,
+      "dialogText": null,
+      "live": [],
+      "focused": "Edit title",
+      "focusInside": false,
+      "current": "Winter reading",
+      "stored": null,
+      "requests": [
+        "My revised title"
+      ]
+    },
+    "interrupted": "locator.click: Timeout 1500ms exceeded.",
+    "lastState": {
+      "open": false,
+      "draft": null,
+      "dialogText": null,
+      "live": [],
+      "focused": "Edit title",
+      "focusInside": false,
+      "current": "Winter reading",
+      "stored": null,
+      "requests": [
+        "My revised title"
+      ]
+    }
+  },
+  "pendingDismiss": {
+    "afterEscape": {
+      "open": false,
+      "draft": null,
+      "dialogText": null,
+      "live": [],
+      "focused": "Edit title",
+      "focusInside": false,
+      "current": "Winter reading",
+      "stored": null,
+      "requests": [
+        "First draft"
+      ]
+    },
+    "afterSettlement": {
+      "open": true,
+      "draft": "Second draft",
+      "dialogText": "Edit title\nTitle\nSaveCancel",
+      "live": [
+        {
+          "text": "",
+          "role": "alert",
+          "live": null
+        }
+      ],
+      "focused": "title",
+      "focusInside": true,
+      "current": "Winter reading",
+      "stored": null,
+      "requests": [
+        "First draft"
+      ]
+    },
+    "finalClose": {
+      "open": false,
+      "draft": null,
+      "dialogText": null,
+      "live": [],
+      "focused": "Edit title",
+      "focusInside": false,
+      "current": "Winter reading",
+      "stored": null,
+      "requests": [
+        "First draft"
+      ]
+    }
+  },
+  "pendingSuccess": {
+    "afterEscape": {
+      "open": false,
+      "draft": null,
+      "dialogText": null,
+      "live": [],
+      "focused": "Edit title",
+      "focusInside": false,
+      "current": "Winter reading",
+      "stored": null,
+      "requests": [
+        "My revised title",
+        "First draft"
+      ]
+    },
+    "afterSettlement": {
+      "open": true,
+      "draft": "Second draft",
+      "dialogText": "Edit title\nTitle\nSaveCancel",
+      "live": [
+        {
+          "text": "",
+          "role": "alert",
+          "live": null
+        }
+      ],
+      "focused": "title",
+      "focusInside": true,
+      "current": "First draft",
+      "stored": "First draft",
+      "requests": [
+        "My revised title",
+        "First draft"
+      ]
+    },
+    "finalClose": {
+      "open": false,
+      "draft": null,
+      "dialogText": null,
+      "live": [],
+      "focused": "Edit title",
+      "focusInside": false,
+      "current": "First draft",
+      "stored": "First draft",
+      "requests": [
+        "My revised title",
+        "First draft"
+      ]
+    }
+  }
+}

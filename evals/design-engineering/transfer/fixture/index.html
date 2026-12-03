@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Support desk</title>
+<style>body{font:18px/1.5 system-ui;margin:2rem;max-width:40rem}button,textarea{font:inherit}textarea,label{display:block}textarea{width:95%;min-height:4rem}button{margin:.3rem}#feedback{min-height:1.5rem}</style>
+<main><h1>Support desk</h1><nav aria-label="Tickets">
+<button data-ticket="A">Ticket A</button><button data-ticket="B">Ticket B</button>
+</nav><h2 id="heading"></h2><ul id="notes" aria-label="Posted notes"></ul>
+<form><label for="draft">Note</label><textarea id="draft" required></textarea>
+<button type="submit">Post note</button></form><p role="status" id="feedback"></p></main>
+<script type="module" src="./app.js"></script></html>

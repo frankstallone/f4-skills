@@ -1,0 +1,84 @@
+--- a/entry.js
++++ b/entry.js
+@@ -8,7 +8,7 @@
+   <dialog aria-labelledby="caption">
+     <form><h2 id="caption">Edit title</h2>
+       <label for="title">Title</label><input id="title" required>
+-      <div id="feedback"></div>
++      <div id="feedback" role="alert"></div>
+       <button type="submit">Save</button><button type="button" id="cancel">Cancel</button>
+     </form>
+   </dialog>
+@@ -18,17 +18,52 @@
+ const input = app.querySelector('input');
+ const current = app.querySelector('#current');
+ const feedback = app.querySelector('#feedback');
++const save = form.querySelector('[type="submit"]');
++let request;
++
++function setSaving(saving) {
++  save.disabled = saving;
++  save.textContent = saving ? 'Saving…' : 'Save';
++  input.readOnly = saving;
++}
++
+ current.textContent = readTitle();
+ app.querySelector('#edit').onclick = () => {
+   input.value = readTitle();
+   showNotice(feedback, '');
+   dialog.showModal();
+ };
+-app.querySelector('#cancel').onclick = () => dialog.close();
++function dismiss() {
++  request?.abort();
++  request = undefined;
++  setSaving(false);
++  dialog.close();
++}
++app.querySelector('#cancel').onclick = dismiss;
++dialog.oncancel = event => {
++  event.preventDefault();
++  dismiss();
++};
+ form.onsubmit = async event => {
+   event.preventDefault();
+-  const value = input.value;
+-  dialog.close();
+-  await saveTitle(value);
+-  current.textContent = readTitle();
++  if (request) return;
++  request = new AbortController();
++  const { signal } = request;
++  setSaving(true);
++  showNotice(feedback, '');
++  try {
++    await saveTitle(input.value, signal);
++    current.textContent = readTitle();
++    dialog.close();
++  } catch {
++    if (!signal.aborted) {
++      showNotice(feedback, 'Could not save the title. Try again.');
++      input.focus();
++    }
++  } finally {
++    if (!signal.aborted) {
++      request = undefined;
++      setSaving(false);
++    }
++  }
+ };
+--- a/storage.js
++++ b/storage.js
+@@ -1,10 +1,11 @@
+ // The demo service rejects the first request on each page load. A successful save persists.
+ export const readTitle = () => localStorage.getItem('title') ?? 'Winter reading';
+ let calls = 0;
+-export async function saveTitle(value) {
++export async function saveTitle(value, signal) {
+   const attempt = ++calls;
+   document.dispatchEvent(new CustomEvent('title-request', { detail: value }));
+   await new Promise(resolve => setTimeout(resolve, 400));
++  signal?.throwIfAborted();
+   if (attempt === 1) throw new Error('The service is temporarily unavailable.');
+   localStorage.setItem('title', value);
+ }

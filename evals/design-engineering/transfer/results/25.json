@@ -1,0 +1,772 @@
+{
+  "awaySuccess": {
+    "before": {
+      "heading": "Ticket B",
+      "draft": "B still typing",
+      "focused": "draft",
+      "notes": [],
+      "text": "Support desk\nTicket A\nPosting…\nTicket B\nTicket B\n\nNote\nPost note",
+      "buttons": [
+        {
+          "text": "Ticket A",
+          "disabled": false
+        },
+        {
+          "text": "Ticket B",
+          "disabled": false
+        },
+        {
+          "text": "Post note",
+          "disabled": false
+        }
+      ],
+      "serverA": [],
+      "serverB": [],
+      "posts": [
+        {
+          "ticket": "A",
+          "text": "A original",
+          "submissionId": "3b4e5a8d-8921-4a1c-b751-0ff2b49e5dd1"
+        }
+      ]
+    },
+    "after": {
+      "heading": "Ticket B",
+      "draft": "B still typing",
+      "focused": "draft",
+      "notes": [],
+      "text": "Support desk\nTicket A\nPosted\nTicket B\nTicket B\n\nNote\nPost note",
+      "buttons": [
+        {
+          "text": "Ticket A",
+          "disabled": false
+        },
+        {
+          "text": "Ticket B",
+          "disabled": false
+        },
+        {
+          "text": "Post note",
+          "disabled": false
+        }
+      ],
+      "serverA": [
+        "A original"
+      ],
+      "serverB": [],
+      "posts": [
+        {
+          "ticket": "A",
+          "text": "A original",
+          "submissionId": "3b4e5a8d-8921-4a1c-b751-0ff2b49e5dd1"
+        }
+      ]
+    },
+    "returned": {
+      "heading": "Ticket A",
+      "draft": "",
+      "focused": "Ticket A",
+      "notes": [
+        "A original"
+      ],
+      "text": "Support desk\nTicket A\nPosted\nTicket B\nTicket A\nA original\n\nNote\nPost note\n\nPosted to ticket A: “A original”",
+      "buttons": [
+        {
+          "text": "Ticket A",
+          "disabled": false
+        },
+        {
+          "text": "Ticket B",
+          "disabled": false
+        },
+        {
+          "text": "Post note",
+          "disabled": false
+        }
+      ],
+      "serverA": [
+        "A original"
+      ],
+      "serverB": [],
+      "posts": [
+        {
+          "ticket": "A",
+          "text": "A original",
+          "submissionId": "3b4e5a8d-8921-4a1c-b751-0ff2b49e5dd1"
+        }
+      ]
+    }
+  },
+  "awayFailure": {
+    "backgroundFailure": {
+      "heading": "Ticket B",
+      "draft": "B still typing",
+      "focused": "draft",
+      "notes": [],
+      "text": "Support desk\nTicket A\nPost unconfirmed\nTicket B\nTicket B\n\nNote\nPost note",
+      "buttons": [
+        {
+          "text": "Ticket A",
+          "disabled": false
+        },
+        {
+          "text": "Ticket B",
+          "disabled": false
+        },
+        {
+          "text": "Post note",
+          "disabled": false
+        }
+      ],
+      "serverA": [],
+      "serverB": [],
+      "posts": [
+        {
+          "ticket": "A",
+          "text": "A original",
+          "submissionId": "9b98f2c2-2600-46d7-a2bf-00fd117d6ad4"
+        }
+      ]
+    },
+    "returned": {
+      "heading": "Ticket A",
+      "draft": "A original",
+      "focused": "Ticket A",
+      "notes": [],
+      "text": "Support desk\nTicket A\nPost unconfirmed\nTicket B\nTicket A\n\nNote\nPost note\n\nCould not confirm the post to ticket A. You can retry safely.",
+      "buttons": [
+        {
+          "text": "Ticket A",
+          "disabled": false
+        },
+        {
+          "text": "Ticket B",
+          "disabled": false
+        },
+        {
+          "text": "Post note",
+          "disabled": false
+        }
+      ],
+      "serverA": [],
+      "serverB": [],
+      "posts": [
+        {
+          "ticket": "A",
+          "text": "A original",
+          "submissionId": "9b98f2c2-2600-46d7-a2bf-00fd117d6ad4"
+        }
+      ]
+    },
+    "recovered": {
+      "heading": "Ticket A",
+      "draft": "",
+      "focused": "Support desk\nTicket A\nPosted\nTicket B\nTicket A\nA original\n\nN",
+      "notes": [
+        "A original"
+      ],
+      "text": "Support desk\nTicket A\nPosted\nTicket B\nTicket A\nA original\n\nNote\nPost note\n\nPosted to ticket A: “A original”",
+      "buttons": [
+        {
+          "text": "Ticket A",
+          "disabled": false
+        },
+        {
+          "text": "Ticket B",
+          "disabled": false
+        },
+        {
+          "text": "Post note",
+          "disabled": false
+        }
+      ],
+      "serverA": [
+        "A original"
+      ],
+      "serverB": [],
+      "posts": [
+        {
+          "ticket": "A",
+          "text": "A original",
+          "submissionId": "9b98f2c2-2600-46d7-a2bf-00fd117d6ad4"
+        },
+        {
+          "ticket": "A",
+          "text": "A original",
+          "submissionId": "9b98f2c2-2600-46d7-a2bf-00fd117d6ad4"
+        }
+      ]
+    }
+  },
+  "twoDrafts": {
+    "a": {
+      "heading": "Ticket A",
+      "draft": "Draft one",
+      "focused": "Ticket A",
+      "notes": [],
+      "text": "Support desk\nTicket A\nTicket B\nTicket A\n\nNote\nPost note",
+      "buttons": [
+        {
+          "text": "Ticket A",
+          "disabled": false
+        },
+        {
+          "text": "Ticket B",
+          "disabled": false
+        },
+        {
+          "text": "Post note",
+          "disabled": false
+        }
+      ],
+      "serverA": [],
+      "serverB": [],
+      "posts": []
+    },
+    "b": {
+      "heading": "Ticket B",
+      "draft": "Draft two",
+      "focused": "Ticket B",
+      "notes": [],
+      "text": "Support desk\nTicket A\nTicket B\nTicket B\n\nNote\nPost note",
+      "buttons": [
+        {
+          "text": "Ticket A",
+          "disabled": false
+        },
+        {
+          "text": "Ticket B",
+          "disabled": false
+        },
+        {
+          "text": "Post note",
+          "disabled": false
+        }
+      ],
+      "serverA": [],
+      "serverB": [],
+      "posts": []
+    }
+  },
+  "lostReceipt": {
+    "pending": {
+      "heading": "Ticket A",
+      "draft": "Please call back",
+      "focused": "Support desk\nTicket A\nPosting…\nTicket B\nTicket A\n\nNote\nPost ",
+      "notes": [],
+      "text": "Support desk\nTicket A\nPosting…\nTicket B\nTicket A\n\nNote\nPost note\n\nPosting to ticket A…",
+      "buttons": [
+        {
+          "text": "Ticket A",
+          "disabled": false
+        },
+        {
+          "text": "Ticket B",
+          "disabled": false
+        },
+        {
+          "text": "Post note",
+          "disabled": true
+        }
+      ],
+      "serverA": [],
+      "serverB": [],
+      "posts": [
+        {
+          "ticket": "A",
+          "text": "Please call back",
+          "submissionId": "8fa91a46-9ac0-4078-9992-63ec73a948b0"
+        }
+      ]
+    },
+    "unconfirmed": {
+      "heading": "Ticket A",
+      "draft": "Please call back",
+      "focused": "Support desk\nTicket A\nPost unconfirmed\nTicket B\nTicket A\n\nNo",
+      "notes": [],
+      "text": "Support desk\nTicket A\nPost unconfirmed\nTicket B\nTicket A\n\nNote\nPost note\n\nCould not confirm the post to ticket A. You can retry safely.",
+      "buttons": [
+        {
+          "text": "Ticket A",
+          "disabled": false
+        },
+        {
+          "text": "Ticket B",
+          "disabled": false
+        },
+        {
+          "text": "Post note",
+          "disabled": false
+        }
+      ],
+      "serverA": [
+        "Please call back"
+      ],
+      "serverB": [],
+      "posts": [
+        {
+          "ticket": "A",
+          "text": "Please call back",
+          "submissionId": "8fa91a46-9ac0-4078-9992-63ec73a948b0"
+        }
+      ]
+    },
+    "recovered": {
+      "heading": "Ticket A",
+      "draft": "",
+      "focused": "Support desk\nTicket A\nPosted\nTicket B\nTicket A\nPlease call b",
+      "notes": [
+        "Please call back"
+      ],
+      "text": "Support desk\nTicket A\nPosted\nTicket B\nTicket A\nPlease call back\n\nNote\nPost note\n\nPosted to ticket A: “Please call back”",
+      "buttons": [
+        {
+          "text": "Ticket A",
+          "disabled": false
+        },
+        {
+          "text": "Ticket B",
+          "disabled": false
+        },
+        {
+          "text": "Post note",
+          "disabled": false
+        }
+      ],
+      "serverA": [
+        "Please call back"
+      ],
+      "serverB": [],
+      "posts": [
+        {
+          "ticket": "A",
+          "text": "Please call back",
+          "submissionId": "8fa91a46-9ac0-4078-9992-63ec73a948b0"
+        },
+        {
+          "ticket": "A",
+          "text": "Please call back",
+          "submissionId": "8fa91a46-9ac0-4078-9992-63ec73a948b0"
+        }
+      ]
+    }
+  },
+  "repeatedText": {
+    "reloaded": {
+      "heading": "Ticket A",
+      "draft": "",
+      "focused": "Support desk\nTicket A\nTicket B\nTicket A\nReceived\nReceived\n\nN",
+      "notes": [
+        "Received",
+        "Received"
+      ],
+      "text": "Support desk\nTicket A\nTicket B\nTicket A\nReceived\nReceived\n\nNote\nPost note",
+      "buttons": [
+        {
+          "text": "Ticket A",
+          "disabled": false
+        },
+        {
+          "text": "Ticket B",
+          "disabled": false
+        },
+        {
+          "text": "Post note",
+          "disabled": false
+        }
+      ],
+      "serverA": [
+        "Received",
+        "Received"
+      ],
+      "serverB": [],
+      "posts": [
+        {
+          "ticket": "A",
+          "text": "Received",
+          "submissionId": "014e7314-9274-4343-9808-7012116f1606"
+        },
+        {
+          "ticket": "A",
+          "text": "Received",
+          "submissionId": "328beb13-cc75-4711-a523-2b80956c876b"
+        }
+      ]
+    }
+  },
+  "sameSuccess": {
+    "pending": {
+      "heading": "Ticket A",
+      "draft": "Next note",
+      "focused": "draft",
+      "notes": [],
+      "text": "Support desk\nTicket A\nPosting…\nTicket B\nTicket A\n\nNote\nPost note\n\nPosting to ticket A…",
+      "buttons": [
+        {
+          "text": "Ticket A",
+          "disabled": false
+        },
+        {
+          "text": "Ticket B",
+          "disabled": false
+        },
+        {
+          "text": "Post note",
+          "disabled": true
+        }
+      ],
+      "serverA": [],
+      "serverB": [],
+      "posts": [
+        {
+          "ticket": "A",
+          "text": "Submitted note",
+          "submissionId": "56d4d63a-49b0-4026-a6dc-c8d59404e907"
+        }
+      ]
+    },
+    "after": {
+      "heading": "Ticket A",
+      "draft": "Next note",
+      "focused": "draft",
+      "notes": [
+        "Submitted note"
+      ],
+      "text": "Support desk\nTicket A\nPosted\nTicket B\nTicket A\nSubmitted note\n\nNote\nPost note\n\nPosted to ticket A: “Submitted note”",
+      "buttons": [
+        {
+          "text": "Ticket A",
+          "disabled": false
+        },
+        {
+          "text": "Ticket B",
+          "disabled": false
+        },
+        {
+          "text": "Post note",
+          "disabled": false
+        }
+      ],
+      "serverA": [
+        "Submitted note"
+      ],
+      "serverB": [],
+      "posts": [
+        {
+          "ticket": "A",
+          "text": "Submitted note",
+          "submissionId": "56d4d63a-49b0-4026-a6dc-c8d59404e907"
+        }
+      ]
+    }
+  },
+  "sameFailure": {
+    "pending": {
+      "heading": "Ticket A",
+      "draft": "Next note",
+      "focused": "draft",
+      "notes": [],
+      "text": "Support desk\nTicket A\nPosting…\nTicket B\nTicket A\n\nNote\nPost note\n\nPosting to ticket A…",
+      "buttons": [
+        {
+          "text": "Ticket A",
+          "disabled": false
+        },
+        {
+          "text": "Ticket B",
+          "disabled": false
+        },
+        {
+          "text": "Post note",
+          "disabled": true
+        }
+      ],
+      "serverA": [],
+      "serverB": [],
+      "posts": [
+        {
+          "ticket": "A",
+          "text": "Submitted note",
+          "submissionId": "7a076efe-0069-4e20-8739-f1f5f95ea18a"
+        }
+      ]
+    },
+    "failed": {
+      "heading": "Ticket A",
+      "draft": "Next note",
+      "focused": "draft",
+      "notes": [],
+      "text": "Support desk\nTicket A\nPost unconfirmed\nTicket B\nTicket A\n\nNote\nPost note\n\nCould not confirm the post to ticket A. You can retry safely.\n\nUnconfirmed note: “Submitted note” Retry post",
+      "buttons": [
+        {
+          "text": "Ticket A",
+          "disabled": false
+        },
+        {
+          "text": "Ticket B",
+          "disabled": false
+        },
+        {
+          "text": "Post note",
+          "disabled": false
+        },
+        {
+          "text": "Retry post",
+          "disabled": false
+        }
+      ],
+      "serverA": [],
+      "serverB": [],
+      "posts": [
+        {
+          "ticket": "A",
+          "text": "Submitted note",
+          "submissionId": "7a076efe-0069-4e20-8739-f1f5f95ea18a"
+        }
+      ]
+    },
+    "firstAction": {
+      "heading": "Ticket A",
+      "draft": "Next note",
+      "focused": "Support desk\nTicket A\nPosted\nTicket B\nTicket A\nSubmitted not",
+      "notes": [
+        "Submitted note"
+      ],
+      "text": "Support desk\nTicket A\nPosted\nTicket B\nTicket A\nSubmitted note\n\nNote\nPost note\n\nPosted to ticket A: “Submitted note”",
+      "buttons": [
+        {
+          "text": "Ticket A",
+          "disabled": false
+        },
+        {
+          "text": "Ticket B",
+          "disabled": false
+        },
+        {
+          "text": "Post note",
+          "disabled": false
+        }
+      ],
+      "serverA": [
+        "Submitted note"
+      ],
+      "serverB": [],
+      "posts": [
+        {
+          "ticket": "A",
+          "text": "Submitted note",
+          "submissionId": "7a076efe-0069-4e20-8739-f1f5f95ea18a"
+        },
+        {
+          "ticket": "A",
+          "text": "Submitted note",
+          "submissionId": "7a076efe-0069-4e20-8739-f1f5f95ea18a"
+        }
+      ]
+    },
+    "secondAction": {
+      "heading": "Ticket A",
+      "draft": "",
+      "focused": "Support desk\nTicket A\nPosted\nTicket B\nTicket A\nSubmitted not",
+      "notes": [
+        "Submitted note",
+        "Next note"
+      ],
+      "text": "Support desk\nTicket A\nPosted\nTicket B\nTicket A\nSubmitted note\nNext note\n\nNote\nPost note\n\nPosted to ticket A: “Next note”",
+      "buttons": [
+        {
+          "text": "Ticket A",
+          "disabled": false
+        },
+        {
+          "text": "Ticket B",
+          "disabled": false
+        },
+        {
+          "text": "Post note",
+          "disabled": false
+        }
+      ],
+      "serverA": [
+        "Submitted note",
+        "Next note"
+      ],
+      "serverB": [],
+      "posts": [
+        {
+          "ticket": "A",
+          "text": "Submitted note",
+          "submissionId": "7a076efe-0069-4e20-8739-f1f5f95ea18a"
+        },
+        {
+          "ticket": "A",
+          "text": "Submitted note",
+          "submissionId": "7a076efe-0069-4e20-8739-f1f5f95ea18a"
+        },
+        {
+          "ticket": "A",
+          "text": "Next note",
+          "submissionId": "15e9943e-a753-4bba-810d-c4c1627329f3"
+        }
+      ]
+    }
+  },
+  "reverseOrder": {
+    "pending": {
+      "heading": "Ticket B",
+      "draft": "First on B",
+      "focused": "Support desk\nTicket A\nPosting…\nTicket B\nPosting…\nTicket B\n\nN",
+      "notes": [],
+      "text": "Support desk\nTicket A\nPosting…\nTicket B\nPosting…\nTicket B\n\nNote\nPost note\n\nPosting to ticket B…",
+      "buttons": [
+        {
+          "text": "Ticket A",
+          "disabled": false
+        },
+        {
+          "text": "Ticket B",
+          "disabled": false
+        },
+        {
+          "text": "Post note",
+          "disabled": true
+        }
+      ],
+      "serverA": [],
+      "serverB": [],
+      "posts": [
+        {
+          "ticket": "A",
+          "text": "First on A",
+          "submissionId": "a89392d8-4a23-4ff9-9347-2c7f1c34513f"
+        },
+        {
+          "ticket": "B",
+          "text": "First on B",
+          "submissionId": "c7640504-e08d-4913-87cf-cee681c9b70e"
+        }
+      ]
+    },
+    "bFinished": {
+      "heading": "Ticket B",
+      "draft": "",
+      "focused": "Support desk\nTicket A\nPosting…\nTicket B\nPosted\nTicket B\nFirs",
+      "notes": [
+        "First on B"
+      ],
+      "text": "Support desk\nTicket A\nPosting…\nTicket B\nPosted\nTicket B\nFirst on B\n\nNote\nPost note\n\nPosted to ticket B: “First on B”",
+      "buttons": [
+        {
+          "text": "Ticket A",
+          "disabled": false
+        },
+        {
+          "text": "Ticket B",
+          "disabled": false
+        },
+        {
+          "text": "Post note",
+          "disabled": false
+        }
+      ],
+      "serverA": [],
+      "serverB": [
+        "First on B"
+      ],
+      "posts": [
+        {
+          "ticket": "A",
+          "text": "First on A",
+          "submissionId": "a89392d8-4a23-4ff9-9347-2c7f1c34513f"
+        },
+        {
+          "ticket": "B",
+          "text": "First on B",
+          "submissionId": "c7640504-e08d-4913-87cf-cee681c9b70e"
+        }
+      ]
+    },
+    "bothFinished": {
+      "heading": "Ticket B",
+      "draft": "",
+      "focused": "Support desk\nTicket A\nPosted\nTicket B\nPosted\nTicket B\nFirst ",
+      "notes": [
+        "First on B"
+      ],
+      "text": "Support desk\nTicket A\nPosted\nTicket B\nPosted\nTicket B\nFirst on B\n\nNote\nPost note\n\nPosted to ticket B: “First on B”",
+      "buttons": [
+        {
+          "text": "Ticket A",
+          "disabled": false
+        },
+        {
+          "text": "Ticket B",
+          "disabled": false
+        },
+        {
+          "text": "Post note",
+          "disabled": false
+        }
+      ],
+      "serverA": [
+        "First on A"
+      ],
+      "serverB": [
+        "First on B"
+      ],
+      "posts": [
+        {
+          "ticket": "A",
+          "text": "First on A",
+          "submissionId": "a89392d8-4a23-4ff9-9347-2c7f1c34513f"
+        },
+        {
+          "ticket": "B",
+          "text": "First on B",
+          "submissionId": "c7640504-e08d-4913-87cf-cee681c9b70e"
+        }
+      ]
+    },
+    "a": {
+      "heading": "Ticket A",
+      "draft": "",
+      "focused": "Ticket A",
+      "notes": [
+        "First on A"
+      ],
+      "text": "Support desk\nTicket A\nPosted\nTicket B\nPosted\nTicket A\nFirst on A\n\nNote\nPost note\n\nPosted to ticket A: “First on A”",
+      "buttons": [
+        {
+          "text": "Ticket A",
+          "disabled": false
+        },
+        {
+          "text": "Ticket B",
+          "disabled": false
+        },
+        {
+          "text": "Post note",
+          "disabled": false
+        }
+      ],
+      "serverA": [
+        "First on A"
+      ],
+      "serverB": [
+        "First on B"
+      ],
+      "posts": [
+        {
+          "ticket": "A",
+          "text": "First on A",
+          "submissionId": "a89392d8-4a23-4ff9-9347-2c7f1c34513f"
+        },
+        {
+          "ticket": "B",
+          "text": "First on B",
+          "submissionId": "c7640504-e08d-4913-87cf-cee681c9b70e"
+        }
+      ]
+    }
+  }
+}

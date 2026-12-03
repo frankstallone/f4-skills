@@ -1,0 +1,155 @@
+--- a/app.js
++++ b/app.js
+@@ -3,40 +3,121 @@
+ const heading = document.querySelector('#heading');
+ const notes = document.querySelector('#notes');
+ const draft = document.querySelector('#draft');
++const post = document.querySelector('[type="submit"]');
+ const feedback = document.querySelector('#feedback');
+-let ticket = 'A';
++const listStatus = document.querySelector('#list-status');
++const listRetry = document.querySelector('#list-retry');
++const submissions = document.querySelector('#submissions');
++const tickets = new Map();
++let ticket;
+ 
+-async function refresh() {
+-  const items = await listNotes(ticket);
+-  notes.replaceChildren(...items.map(item => {
++function render() {
++  heading.textContent = 'Ticket ' + ticket.id;
++  if (draft.value !== ticket.draft) draft.value = ticket.draft;
++  const current = ticket.draftSubmission;
++  post.disabled = !ticket.draft.trim() || current?.status === 'posting';
++  post.textContent = current?.status === 'uncertain' ? 'Retry post' : 'Post note';
++  feedback.textContent = ticket.feedback;
++  listStatus.textContent = ticket.listStatus;
++  listRetry.hidden = !ticket.listFailed;
++
++  notes.replaceChildren(...Array.from(ticket.notes.values(), note => {
+     const row = document.createElement('li');
+-    row.textContent = item.text;
++    row.textContent = note.text;
++    return row;
++  }));
++  submissions.replaceChildren(...Array.from(ticket.submissions.values(), submission => {
++    const row = document.createElement('li');
++    const pending = submission.status === 'posting';
++    row.textContent = (pending ? 'Posting' : 'Save unconfirmed') + ' — ' + submission.text;
++    if (!pending && submission !== current) {
++      const retry = document.createElement('button');
++      retry.type = 'button';
++      retry.textContent = 'Retry post';
++      const owner = ticket;
++      retry.onclick = () => send(owner, submission);
++      row.append(' ', retry);
++    }
+     return row;
+   }));
+ }
+ 
++function confirm(owner, note) {
++  owner.notes.set(note.submissionId, note);
++  if (!owner.submissions.delete(note.submissionId)) return;
++  if (owner.draftSubmission?.id === note.submissionId) {
++    owner.draftSubmission = null;
++    owner.draft = '';
++  }
++  owner.feedback = 'Posted to ticket ' + owner.id + '.';
++}
++
++async function refresh(owner) {
++  const version = ++owner.listVersion;
++  owner.listStatus = 'Loading notes…';
++  owner.listFailed = false;
++  render();
++  try {
++    const items = await listNotes(owner.id);
++    if (version !== owner.listVersion) return;
++    for (const item of items) confirm(owner, item);
++    owner.listStatus = '';
++  } catch {
++    if (version !== owner.listVersion) return;
++    owner.listStatus = 'Could not load saved notes.';
++    owner.listFailed = true;
++  }
++  if (owner === ticket) render();
++}
++
+ function select(id) {
+-  ticket = id;
+-  heading.textContent = 'Ticket ' + id;
+-  draft.value = '';
+-  feedback.textContent = '';
+-  refresh();
++  if (!tickets.has(id)) {
++    tickets.set(id, {
++      id, draft: '', draftSubmission: null, notes: new Map(), submissions: new Map(),
++      feedback: '', listStatus: '', listFailed: false, listVersion: 0,
++    });
++  }
++  ticket = tickets.get(id);
++  refresh(ticket);
++}
++
++async function send(owner, submission) {
++  if (submission.status === 'posting') return;
++  submission.status = 'posting';
++  owner.feedback = 'Posting to ticket ' + owner.id + '…';
++  render();
++  try {
++    const note = await postNote(owner.id, submission.text, submission.id);
++    confirm(owner, note);
++  } catch {
++    if (owner.submissions.has(submission.id)) {
++      submission.status = 'uncertain';
++      owner.feedback = 'Could not confirm the post. You can retry it.';
++    }
++  }
++  if (owner === ticket) render();
+ }
+ 
+ for (const button of document.querySelectorAll('[data-ticket]')) {
+   button.onclick = () => select(button.dataset.ticket);
+ }
++listRetry.onclick = () => refresh(ticket);
+ 
+-document.querySelector('form').onsubmit = async event => {
++draft.oninput = () => {
++  ticket.draft = draft.value;
++  ticket.draftSubmission = null;
++  render();
++};
++
++document.querySelector('form').onsubmit = event => {
+   event.preventDefault();
+-  feedback.textContent = 'Posting…';
+-  try {
+-    await postNote(ticket, draft.value, crypto.randomUUID());
+-    draft.value = '';
+-    await refresh();
+-    feedback.textContent = 'Posted';
+-  } catch {
+-    feedback.textContent = 'Could not post note. Try again.';
++  if (!ticket.draft.trim()) return;
++  if (!ticket.draftSubmission) {
++    const submission = { id: crypto.randomUUID(), text: ticket.draft };
++    ticket.draftSubmission = submission;
++    ticket.submissions.set(submission.id, submission);
+   }
++  send(ticket, ticket.draftSubmission);
+ };
++
+ select('A');
+--- a/index.html
++++ b/index.html
+@@ -3,7 +3,8 @@
+ <style>body{font:18px/1.5 system-ui;margin:2rem;max-width:40rem}button,textarea{font:inherit}textarea,label{display:block}textarea{width:95%;min-height:4rem}button{margin:.3rem}#feedback{min-height:1.5rem}</style>
+ <main><h1>Support desk</h1><nav aria-label="Tickets">
+ <button data-ticket="A">Ticket A</button><button data-ticket="B">Ticket B</button>
+-</nav><h2 id="heading"></h2><ul id="notes" aria-label="Posted notes"></ul>
++</nav><h2 id="heading"></h2><p role="status" id="list-status"></p><button type="button" id="list-retry" hidden>Reload notes</button><ul id="notes" aria-label="Posted notes"></ul>
++<ul id="submissions" aria-label="Outstanding posts"></ul>
+ <form><label for="draft">Note</label><textarea id="draft" required></textarea>
+ <button type="submit">Post note</button></form><p role="status" id="feedback"></p></main>
+ <script type="module" src="./app.js"></script></html>

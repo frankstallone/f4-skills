@@ -1,0 +1,5 @@
+body { font: 18px/1.5 system-ui; margin: 2rem; }
+label, input { display: block; }
+input, button { font: inherit; margin: .25rem; }
+.notice { padding: .5rem; border-inline-start: .25rem solid currentColor; }
+dialog { max-width: 28rem; }

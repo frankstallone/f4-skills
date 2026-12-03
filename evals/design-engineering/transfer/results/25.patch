@@ -1,0 +1,188 @@
+--- a/app.js
++++ b/app.js
+@@ -3,40 +3,148 @@
+ const heading = document.querySelector('#heading');
+ const notes = document.querySelector('#notes');
+ const draft = document.querySelector('#draft');
++const submit = document.querySelector('button[type=submit]');
+ const feedback = document.querySelector('#feedback');
+-let ticket = 'A';
++const retries = document.querySelector('#retries');
++const listFeedback = document.querySelector('#list-feedback');
++const reload = document.querySelector('#reload');
++const tickets = new Map();
++let selected;
+ 
+-async function refresh() {
+-  const items = await listNotes(ticket);
+-  notes.replaceChildren(...items.map(item => {
++for (const button of document.querySelectorAll('[data-ticket]')) {
++  const id = button.dataset.ticket;
++  tickets.set(id, {
++    id, button, draft: '', revision: 0, pending: null, uncertain: new Map(),
++    notes: new Map(), message: '', summary: '', load: 0, listError: false
++  });
++  button.onclick = () => select(id);
++}
++
++function renderStatus(state) {
++  document.getElementById('summary-' + state.id).textContent = state.summary;
++  if (state !== selected) return;
++  feedback.textContent = state.message;
++  submit.disabled = Boolean(state.pending);
++  retries.replaceChildren();
++  for (const intent of state.uncertain.values()) {
++    if (intent.revision === state.revision) continue;
++    const row = document.createElement('li');
++    row.append('Unconfirmed note: “' + intent.text + '” ');
++    const retry = document.createElement('button');
++    retry.type = 'button';
++    retry.textContent = 'Retry post';
++    retry.disabled = Boolean(state.pending);
++    retry.onclick = () => send(state, intent);
++    row.append(retry);
++    retries.append(row);
++  }
++}
++
++function renderNotes(state) {
++  if (state !== selected) return;
++  notes.replaceChildren(...Array.from(state.notes.values(), item => {
+     const row = document.createElement('li');
+     row.textContent = item.text;
+     return row;
+   }));
++  listFeedback.textContent = state.listError ? 'Could not load all notes for ticket ' + state.id + '.' : '';
++  reload.hidden = !state.listError;
++}
++
++function confirm(state, intent, note) {
++  state.notes.set(note.submissionId, note);
++  state.uncertain.delete(intent.submissionId);
++  if (state.revision === intent.revision) {
++    state.draft = '';
++    state.revision++;
++    if (state === selected) draft.value = '';
++  }
++  state.message = 'Posted to ticket ' + state.id + ': “' + note.text + '”';
++  state.summary = 'Posted';
++}
++
++async function refresh(state) {
++  const version = ++state.load;
++  try {
++    const items = await listNotes(state.id);
++    if (version !== state.load) return;
++    // Posts can finish after the service takes its list snapshot.
++    const previous = state.notes;
++    state.notes = new Map(items.map(item => [item.submissionId, item]));
++    for (const [id, item] of previous) {
++      if (!state.notes.has(id)) state.notes.set(id, item);
++    }
++    for (const item of items) {
++      const intent = state.uncertain.get(item.submissionId);
++      if (intent && !state.pending) confirm(state, intent, item);
++    }
++    state.listError = false;
++  } catch {
++    if (version !== state.load) return;
++    state.listError = true;
++  }
++  renderNotes(state);
++  renderStatus(state);
+ }
+ 
+ function select(id) {
+-  ticket = id;
++  selected = tickets.get(id);
++  for (const state of tickets.values()) {
++    state.button.setAttribute('aria-current', String(state === selected));
++  }
+   heading.textContent = 'Ticket ' + id;
+-  draft.value = '';
+-  feedback.textContent = '';
+-  refresh();
++  draft.value = selected.draft;
++  draft.setCustomValidity('');
++  renderNotes(selected);
++  renderStatus(selected);
++  refresh(selected);
+ }
+ 
+-for (const button of document.querySelectorAll('[data-ticket]')) {
+-  button.onclick = () => select(button.dataset.ticket);
++draft.oninput = () => {
++  selected.draft = draft.value;
++  selected.revision++;
++  draft.setCustomValidity('');
++  // A later edit is a new intent, even when the text matches an earlier draft.
++  if (selected.uncertain.size) renderStatus(selected);
++};
++
++async function send(state, intent) {
++  if (state.pending) return;
++  state.pending = intent;
++  state.message = 'Posting to ticket ' + state.id + '…';
++  state.summary = 'Posting…';
++  renderStatus(state);
++  try {
++    const note = await postNote(state.id, intent.text, intent.submissionId);
++    confirm(state, intent, note);
++  } catch {
++    const saved = state.notes.get(intent.submissionId);
++    if (saved) {
++      confirm(state, intent, saved);
++    } else {
++      state.uncertain.set(intent.submissionId, intent);
++      state.message = 'Could not confirm the post to ticket ' + state.id + '. You can retry safely.';
++      state.summary = 'Post unconfirmed';
++    }
++  } finally {
++    state.pending = null;
++    renderNotes(state);
++    renderStatus(state);
++  }
+ }
+ 
+-document.querySelector('form').onsubmit = async event => {
++document.querySelector('form').onsubmit = event => {
+   event.preventDefault();
+-  feedback.textContent = 'Posting…';
+-  try {
+-    await postNote(ticket, draft.value, crypto.randomUUID());
+-    draft.value = '';
+-    await refresh();
+-    feedback.textContent = 'Posted';
+-  } catch {
+-    feedback.textContent = 'Could not post note. Try again.';
++  const state = selected;
++  if (state.pending) return;
++  if (!state.draft.trim()) {
++    draft.setCustomValidity('Enter a note before posting.');
++    draft.reportValidity();
++    return;
+   }
++  const retry = [...state.uncertain.values()].find(intent => intent.revision === state.revision);
++  send(state, retry || {text: state.draft, revision: state.revision, submissionId: crypto.randomUUID()});
+ };
++
++reload.onclick = () => refresh(selected);
+ select('A');
+--- a/index.html
++++ b/index.html
+@@ -1,9 +1,12 @@
+ <!doctype html>
+ <html lang="en"><meta charset="utf-8"><title>Support desk</title>
+-<style>body{font:18px/1.5 system-ui;margin:2rem;max-width:40rem}button,textarea{font:inherit}textarea,label{display:block}textarea{width:95%;min-height:4rem}button{margin:.3rem}#feedback{min-height:1.5rem}</style>
++<style>body{font:18px/1.5 system-ui;margin:2rem;max-width:40rem}button,textarea{font:inherit}textarea,label{display:block}textarea{width:95%;min-height:4rem}button{margin:.3rem}#feedback{min-height:1.5rem}nav{display:flex;gap:1rem}nav small{display:block}button[aria-current=true]{font-weight:bold}li,#feedback{overflow-wrap:anywhere;white-space:pre-wrap}</style>
+ <main><h1>Support desk</h1><nav aria-label="Tickets">
+-<button data-ticket="A">Ticket A</button><button data-ticket="B">Ticket B</button>
++<div><button data-ticket="A" aria-describedby="summary-A">Ticket A</button><small id="summary-A" aria-live="polite"></small></div>
++<div><button data-ticket="B" aria-describedby="summary-B">Ticket B</button><small id="summary-B" aria-live="polite"></small></div>
+ </nav><h2 id="heading"></h2><ul id="notes" aria-label="Posted notes"></ul>
++<p id="list-feedback" role="status"></p><button id="reload" type="button" hidden>Reload notes</button>
+ <form><label for="draft">Note</label><textarea id="draft" required></textarea>
+-<button type="submit">Post note</button></form><p role="status" id="feedback"></p></main>
++<button type="submit">Post note</button></form><p role="status" id="feedback"></p>
++<ul id="retries" aria-label="Unconfirmed posts"></ul></main>
+ <script type="module" src="./app.js"></script></html>

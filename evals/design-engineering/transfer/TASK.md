@@ -1,0 +1,1 @@
+Our support team writes notes while moving between tickets. An agent reported, “When I post a note and move on, I can’t tell what was saved, and sometimes the text I’m working on disappears.” Fix that workflow. People need to be able to move between tickets and keep drafting while a post is outstanding. Keep the existing service contract. Verify the change.

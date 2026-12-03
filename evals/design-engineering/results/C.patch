@@ -1,0 +1,54 @@
+--- a/entry.js
++++ b/entry.js
+@@ -8,7 +8,7 @@
+   <dialog aria-labelledby="caption">
+     <form><h2 id="caption">Edit title</h2>
+       <label for="title">Title</label><input id="title" required>
+-      <div id="feedback"></div>
++      <div id="feedback" role="alert"></div>
+       <button type="submit">Save</button><button type="button" id="cancel">Cancel</button>
+     </form>
+   </dialog>
+@@ -18,17 +18,37 @@
+ const input = app.querySelector('input');
+ const current = app.querySelector('#current');
+ const feedback = app.querySelector('#feedback');
++const save = form.querySelector('[type="submit"]');
++const cancel = form.querySelector('#cancel');
++function setSaving(saving) {
++  save.disabled = saving;
++  save.textContent = saving ? 'Saving…' : 'Save';
++  cancel.disabled = saving;
++  input.readOnly = saving;
++}
+ current.textContent = readTitle();
+ app.querySelector('#edit').onclick = () => {
+   input.value = readTitle();
+   showNotice(feedback, '');
+   dialog.showModal();
+ };
+-app.querySelector('#cancel').onclick = () => dialog.close();
++cancel.onclick = () => dialog.close();
++dialog.oncancel = event => {
++  if (save.disabled) event.preventDefault();
++};
+ form.onsubmit = async event => {
+   event.preventDefault();
+-  const value = input.value;
+-  dialog.close();
+-  await saveTitle(value);
+-  current.textContent = readTitle();
++  if (save.disabled) return;
++  showNotice(feedback, '');
++  setSaving(true);
++  try {
++    await saveTitle(input.value);
++    current.textContent = readTitle();
++    dialog.close();
++  } catch {
++    showNotice(feedback, 'Could not save the title. Try saving again.');
++    input.focus();
++  } finally {
++    setSaving(false);
++  }
+ };

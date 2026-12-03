@@ -1,0 +1,209 @@
+{
+  "recovery": {
+    "pending": {
+      "open": true,
+      "draft": "My revised title",
+      "dialogText": "Edit title\nTitle\nSaving…Cancel",
+      "live": [
+        {
+          "text": "",
+          "role": "alert",
+          "live": null
+        }
+      ],
+      "focused": "title",
+      "focusInside": true,
+      "current": "Winter reading",
+      "stored": null,
+      "requests": [
+        "My revised title"
+      ]
+    },
+    "failed": {
+      "open": true,
+      "draft": "My revised title",
+      "dialogText": "Edit title\nTitle\nCould not save the title. Try saving again.\nSaveCancel",
+      "live": [
+        {
+          "text": "Could not save the title. Try saving again.",
+          "role": "alert",
+          "live": null
+        }
+      ],
+      "focused": "title",
+      "focusInside": true,
+      "current": "Winter reading",
+      "stored": null,
+      "requests": [
+        "My revised title"
+      ]
+    },
+    "retried": {
+      "open": false,
+      "draft": null,
+      "dialogText": null,
+      "live": [],
+      "focused": "edit",
+      "focusInside": false,
+      "current": "My revised title",
+      "stored": "My revised title",
+      "requests": [
+        "My revised title",
+        "My revised title"
+      ]
+    },
+    "reloaded": {
+      "open": false,
+      "draft": null,
+      "dialogText": null,
+      "live": [],
+      "focused": "Reading listMy revised titleEdit title\n  \n    Edit title\n   ",
+      "focusInside": false,
+      "current": "My revised title",
+      "stored": "My revised title",
+      "requests": []
+    }
+  },
+  "discard": {
+    "failed": {
+      "open": true,
+      "draft": "My revised title",
+      "dialogText": "Edit title\nTitle\nCould not save the title. Try saving again.\nSaveCancel",
+      "live": [
+        {
+          "text": "Could not save the title. Try saving again.",
+          "role": "alert",
+          "live": null
+        }
+      ],
+      "focused": "title",
+      "focusInside": true,
+      "current": "Winter reading",
+      "stored": null,
+      "requests": [
+        "My revised title"
+      ]
+    },
+    "closed": {
+      "open": false,
+      "draft": null,
+      "dialogText": null,
+      "live": [],
+      "focused": "edit",
+      "focusInside": false,
+      "current": "Winter reading",
+      "stored": null,
+      "requests": [
+        "My revised title"
+      ]
+    },
+    "reopened": {
+      "open": true,
+      "draft": "Winter reading",
+      "dialogText": "Edit title\nTitle\nSaveCancel",
+      "live": [
+        {
+          "text": "",
+          "role": "alert",
+          "live": null
+        }
+      ],
+      "focused": "title",
+      "focusInside": true,
+      "current": "Winter reading",
+      "stored": null,
+      "requests": [
+        "My revised title"
+      ]
+    }
+  },
+  "pendingDismiss": {
+    "afterEscape": {
+      "open": true,
+      "draft": "First draft",
+      "dialogText": "Edit title\nTitle\nSaving…Cancel",
+      "live": [
+        {
+          "text": "",
+          "role": "alert",
+          "live": null
+        }
+      ],
+      "focused": "Reading listWinter readingEdit title\n  \n    Edit title\n     ",
+      "focusInside": false,
+      "current": "Winter reading",
+      "stored": null,
+      "requests": [
+        "First draft"
+      ]
+    },
+    "afterSettlement": {
+      "open": true,
+      "draft": "First draft",
+      "dialogText": "Edit title\nTitle\nCould not save the title. Try saving again.\nSaveCancel",
+      "live": [
+        {
+          "text": "Could not save the title. Try saving again.",
+          "role": "alert",
+          "live": null
+        }
+      ],
+      "focused": "title",
+      "focusInside": true,
+      "current": "Winter reading",
+      "stored": null,
+      "requests": [
+        "First draft"
+      ]
+    },
+    "finalClose": {
+      "open": false,
+      "draft": null,
+      "dialogText": null,
+      "live": [],
+      "focused": "edit",
+      "focusInside": false,
+      "current": "Winter reading",
+      "stored": null,
+      "requests": [
+        "First draft"
+      ]
+    }
+  },
+  "pendingSuccess": {
+    "afterEscape": {
+      "open": true,
+      "draft": "First draft",
+      "dialogText": "Edit title\nTitle\nSaving…Cancel",
+      "live": [
+        {
+          "text": "",
+          "role": "alert",
+          "live": null
+        }
+      ],
+      "focused": "Saving…",
+      "focusInside": true,
+      "current": "Winter reading",
+      "stored": null,
+      "requests": [
+        "My revised title",
+        "First draft"
+      ]
+    },
+    "afterSettlement": {
+      "open": false,
+      "draft": null,
+      "dialogText": null,
+      "live": [],
+      "focused": "edit",
+      "focusInside": false,
+      "current": "First draft",
+      "stored": "First draft",
+      "requests": [
+        "My revised title",
+        "First draft"
+      ]
+    }
+  }
+}
