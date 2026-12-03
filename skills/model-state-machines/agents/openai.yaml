@@ -1,0 +1,4 @@
+interface:
+  display_name: "Model State Machines"
+  short_description: "Trace implicit state machines and check them with TLC"
+  default_prompt: "Use $model-state-machines to trace implicit state machines in this codebase and check their TLA+ models."
