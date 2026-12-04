@@ -1,4 +1,4 @@
 interface:
   display_name: "Audit Prompt History"
-  short_description: "Find prompting habits and try an outcome-focused rewrite"
-  default_prompt: "Use $audit-prompt-history to review the prompts I provide, show patterns with examples, and suggest one rewrite to try."
+  short_description: "Find prompting habits across repositories and projects"
+  default_prompt: "Use $audit-prompt-history to review the full accessible prompt history for the projects I name, show examples, and suggest one experiment."

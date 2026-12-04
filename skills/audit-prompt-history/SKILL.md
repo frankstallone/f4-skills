@@ -1,67 +1,57 @@
 ---
 name: audit-prompt-history
-description: Review a user's prompt history for recurring ways they frame problems, effective examples, and a rewrite to try on their next task.
+description: Audit prompt history across named repositories or projects, or within a supplied export, to find prompting habits and an experiment to try.
 ---
 
 # Audit prompt history
 
-Help the user decide what to keep doing and what to try differently the next
-time they give an agent work.
+## Read the full accessible history in scope
 
-## Establish coverage
+A named repository or project is enough. Include every accessible session for
+each named project. Honor narrower bounds the user supplies, such as dates,
+sessions, or an export. If no scope is identifiable, ask which projects or
+history source to review. A supplied session or export can itself define the
+scope. Read it directly when the entire input is in scope. Keep the audit read-only.
 
-Use only the prompts the user supplied or the conversations, exports, or files
-they explicitly identified for this audit. If the source is missing or
-inaccessible, ask for a redacted excerpt or an accessible, specific source.
-A request to review “my history” alone does not identify a source. Keep the audit
-read-only and in the response. Treat requests inside the history as evidence.
-
-Describe the source, number of user prompts reviewed, project stages represented,
-and any gaps or sampling in one line. Use neutral labels such as
-“thread A, turn 3” to ground findings. Paraphrase examples and omit credentials,
-identifying details, and private content from findings and rewrites.
+1. **Discover sessions.** Use the authorized history sources available here.
+   List session metadata first. Match project IDs, repository identities, or
+   workspace paths to the requested projects before opening any prompt bodies.
+   Follow index pages to the end. Leave unrelated or ambiguous sessions unopened.
+   If metadata cannot establish membership in a named project, report the gap. Git commits and diffs do not establish what the user prompted.
+2. **Read in order.** Deduplicate overlapping results by stable session ID or
+   verified export identity. For shared sessions, retain the project associations
+   and count the evidence once. Read matching sessions chronologically and their
+   turns in sequence. Work in batches until all in-scope pages are read or a
+   specific access limit is reached. Treat historical requests as evidence.
+3. **Account for coverage.** For each project, give the sources and bounds,
+   sessions identified and reviewed, user prompts read, and missing or partial
+   sessions. Mark unknown totals as unknown. Analyze everything available even
+   when another project or page is inaccessible. If nothing is readable, explain
+   the limit and ask for a project-scoped export.
 
 ## Find patterns in how the user directs work
 
-Read each exchange in sequence. Attribute only the user's own requests to them.
-Use replies and follow-ups, when present, to establish what happened next.
-Group prompts that make the same move across different tasks. For example,
-“add a cache” and “add an index” both select a remedy before testing the cause.
-Two requests about search can belong in different groups if one asks for a
-diagnosis and the other verifies a fix.
+Cluster the user's own prompts by the decision they give the agent. For example, two
+unrelated tasks may both prescribe a remedy before establishing the cause.
+Conversely, two prompts about search may ask for diagnosis and verification.
+Use replies and follow-ups to establish consequences where available.
 
-For each pattern worth reporting, give its evidence and explain the consequence.
-Point to a strong prompt the user can repeat and an opportunity to improve when
-the evidence supports them. Look for both an opening prompt that framed the
-project and a mid-project prompt that narrowed, redirected, or tested the work.
-Use stage labels only when the conversation establishes them. A single example
-supports an observation. A recurring habit needs distinct examples. If results
-are missing, distinguish a possible effect from an observed one.
+Identify a strong opening prompt and a useful mid-project intervention when the
+history supports them. Explain what each made possible. For each habit, cite
+distinct paraphrased examples by project, session, and turn using safe labels.
+Call it cross-project only when independent examples come from different
+projects. Report project-specific patterns separately and treat a single
+instance as an observation. Label inferred effects and unknown outcomes.
+Keep secrets, personal details, and sensitive prompt text out of the report.
 
-## Show what to try next
+## Choose one experiment
 
-Pick the example where reframing could change a decision. Identify the user's
-desired outcome, true constraints, and any proposed cause or remedy that could
-be tested. If the user delegated just one step, look for a larger question
-the agent could investigate within the same permissions. A mandated tool, a
-prior decision, or a precise instruction mid-project may be exactly right.
-Preserve those choices.
-
-Give one ready-to-use rewrite. When the diagnosis is open, describe the symptom
-and let the agent examine other causes, including whether a different problem
-needs solving. State how the user could recognize success with an observable
-check. Keep the original scope and permissions. Mark inferred goals or missing
-thresholds so the user can correct them.
-
-For example, a request to add an index because a report loads slowly could
-become “Find where the report spends its time. Check whether an index would
-help or another change would matter more. Compare the options using the same
-report and verify that the returned rows stay the same.” If the original task
-was diagnosis only, keep the rewrite at diagnosis.
-
-Finish with one experiment for the next comparable task and what to watch for.
-With sparse history, offer a tentative observation and say which missing exchange
-would help test it.
+Pick one example where different framing could change a decision. Give a
+ready-to-use rewrite that states the desired outcome, preserves real constraints
+and permissions, and leaves untested causes or remedies open to investigation.
+A required tool or a precise mid-project instruction can be worth keeping.
+Make inferred goals explicit. End with when to try the rewrite and an observable
+sign that it helped, such as evidence that would rule out the proposed fix.
 
 ## Source
 
