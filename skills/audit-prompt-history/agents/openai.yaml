@@ -1,0 +1,4 @@
+interface:
+  display_name: "Audit Prompt History"
+  short_description: "Find prompting habits and try an outcome-focused rewrite"
+  default_prompt: "Use $audit-prompt-history to review the prompts I provide, show patterns with examples, and suggest one rewrite to try."

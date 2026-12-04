@@ -4,6 +4,7 @@ Agent skills for software development, design, and writing.
 
 | Skill | Use it to |
 | --- | --- |
+| [audit-prompt-history](skills/audit-prompt-history/SKILL.md) | Find patterns in how you frame work for an agent and try an outcome-focused rewrite. |
 | [choose-web-3d-renderer](skills/choose-web-3d-renderer/SKILL.md) | Choose a renderer for an interactive browser scene or assess a proposed migration. |
 | [design-engineering](skills/design-engineering/SKILL.md) | Build and review product interfaces using the project’s components and the tasks people perform. |
 | [design-logo-mark](skills/design-logo-mark/SKILL.md) | Create or refine a brand symbol and check what makes it recognizable at its smallest intended size. |
