@@ -7,7 +7,7 @@ Agent skills for software development, design, and writing.
 | [audit-prompt-history](skills/audit-prompt-history/SKILL.md) | Review prompt history across projects, find recurring habits, and try a better way to frame the next task. |
 | [choose-web-3d-renderer](skills/choose-web-3d-renderer/SKILL.md) | Choose a renderer for an interactive browser scene or assess a proposed migration. |
 | [design-engineering](skills/design-engineering/SKILL.md) | Build and review product interfaces using the project’s components and the tasks people perform. |
-| [design-logo-mark](skills/design-logo-mark/SKILL.md) | Create or refine a brand symbol and check what makes it recognizable at its smallest intended size. |
+| [design-logo-mark](skills/design-logo-mark/SKILL.md) | Design or refine a brand symbol, wordmark, or pair using [visual references](skills/design-logo-mark/references/visual-language.md) and check the result at its intended size. |
 | [land-pr](skills/land-pr/SKILL.md) | Open a pull request, merge when CI passes, and update the local target branch. |
 | [model-state-machines](skills/model-state-machines/SKILL.md) | Trace implicit state machines to source lines or set up repeatable local checks with TLA+ and EveryState. |
 | [orchestrate](skills/orchestrate/SKILL.md) | Delegate independent coding tasks and verify the combined result. |
