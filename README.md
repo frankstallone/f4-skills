@@ -19,6 +19,12 @@ Agent skills for software development, design, and writing.
 ## Install
 
 ```sh
+npx skills add frankstallone/f4-skills
+```
+
+### Manual setup
+
+```sh
 git clone https://github.com/frankstallone/f4-skills.git
 cd f4-skills
 ./install.sh
