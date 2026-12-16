@@ -1,9 +1,9 @@
 # Set up a local formal check
 
-Start with one workflow in the repository the user named. Choose a property
-with an observable consequence, such as a saved draft surviving a second
-writer. Read the existing test layout, lockfile, task commands, and agent
-guidance before choosing paths or a launcher.
+Start with one workflow in the repository the user named. Choose a named
+property tied to an acceptance criterion from the audit, such as a saved draft
+surviving a second writer. Read the existing test layout, lockfile, task
+commands, and agent guidance before choosing paths or a launcher.
 
 1. **Put the model beside the tests.** Use the existing formal-test directory,
    or add a small sibling under the test tree, such as `tests/formal/`.
@@ -29,7 +29,7 @@ guidance before choosing paths or a launcher.
    noninteractive command a contributor runs locally.
 4. **Pair the model with a regression.** In the ordinary test suite, exercise
    the production entry point or source function that owns the transition.
-   Replay the decisive events and assert the observable result. For the draft
+   Replay the decisive events and assert the same acceptance criterion. For
    example, initialize both drafts before either save, save A then B, and read
    back both records. Run the regression through the repo’s normal test command.
    If it exposes a current defect, report the failing assertion. A production
