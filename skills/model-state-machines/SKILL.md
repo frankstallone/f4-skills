@@ -38,8 +38,28 @@ Trace a normal path and the alternate outcomes the source admits. Follow
 duplicate or late callbacks across a retry, cancellation, or timeout where
 applicable. Distinguish an explicit rejection, an ignored event, and a case
 whose outcome depends on an unseen caller. Record unhandled cases and conflicting
-evidence. Put inferred requirements under a separate heading and give their
-basis. Preserve observed behavior, including surprising transitions, in the model.
+evidence. Preserve observed behavior, including surprising transitions, in the
+model even when it conflicts with a requirement.
+
+## Confirm intended behavior
+
+Read and cite existing requirements. Report intended behavior separately from
+observed transitions. Skip questions when the requirements settle the outcome.
+If an ambiguity changes what counts as success or failure, you can ask the
+workflow owner one to three focused questions per workflow. Pair each concrete
+scenario with a proposed rule they can confirm or correct. List inferences and
+unanswered proposals separately as assumptions or open questions, with their
+basis. Keep them out of the contract.
+
+Turn each documented or confirmed rule into an observable acceptance criterion.
+Link it to a named model property and, where applicable, a regression at the
+production boundary. In a read-only audit, just describe the regression.
+
+For example, “Someone edits an approved outreach draft before the send job
+runs. I’d require fresh approval before sending. Is that right?”
+If confirmed, only the exact approved version may be sent
+(`OnlyApprovedVersionSent`). A regression would run the real send worker
+after the edit and assert that it makes no delivery attempt until reapproval.
 
 ## Write the model
 
