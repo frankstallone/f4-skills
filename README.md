@@ -10,7 +10,6 @@ Agent skills for software development, design, and writing.
 | [design-logo-mark](skills/design-logo-mark/SKILL.md) | Design or refine a brand symbol, wordmark, or pair using [visual references](skills/design-logo-mark/references/visual-language.md) and check the result at its intended size. |
 | [land-pr](skills/land-pr/SKILL.md) | Open a pull request, merge when CI passes, and update the local target branch. |
 | [model-state-machines](skills/model-state-machines/SKILL.md) | Trace implicit state machines to source lines or set up repeatable local checks with TLA+ and EveryState. |
-| [orchestrate](skills/orchestrate/SKILL.md) | Delegate independent coding tasks and verify the combined result. |
 | [orwell-writing](skills/orwell-writing/SKILL.md) | Apply Orwell’s rules to draft clearer prose or edit a passage while preserving the author’s voice. |
 | [preview-social-image](skills/preview-social-image/SKILL.md) | Create or review social card artwork, [compare link previews](skills/preview-social-image/LINK-PREVIEWS.md) in light and dark themes, or check a profile banner’s crop. |
 | [test-audit](skills/test-audit/SKILL.md) | Assess which regressions a test detects and whether to retain, repair, combine, or remove it. |
@@ -41,4 +40,3 @@ Run `git pull --ff-only` in the checkout to update the installed skills. Rerun
 ## Credits
 
 The [test-audit notice](skills/test-audit/LICENSE) credits the OpenClaw Foundation.
-The [orchestrate notice](skills/orchestrate/LICENSE) credits Eric Provencher.
