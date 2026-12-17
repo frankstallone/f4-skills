@@ -103,4 +103,15 @@ identify any step that depends on an abstraction. Report a passing run only for
 the finite model, properties, and assumptions checked. State what remains open
 in the implementation and in the coverage of the search.
 
+## Recommended next steps
+
+End every audit report with a **Recommended next steps** section, even in
+read-only mode. For each actionable finding, recommend **fix**, **verify**, or
+**defer**. Explain why and give one concrete acceptance test or verification
+check. Label unverified findings as such and avoid calling them bugs.
+Recommendations do not authorize edits or CI changes.
+
+Close with the first change or check you would make and why it comes first.
+If no follow-up is justified, say so explicitly.
+
 Inspired by [Tobi Lütke’s discussion of implicit state machines](https://youtu.be/w0oOxs0WKNk?t=2601).
