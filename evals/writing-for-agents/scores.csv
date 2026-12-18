@@ -1,0 +1,10 @@
+condition,writer,reader,reference_tokens,output_words,output_tokens,prose,serializer,investigate,invocation,migration,button,security,upgrade,base,draft,api,edit_writer,edit_tokens,both_hosts,preservation,local,outage,mismatch,trigger,authority
+original,a,26,2803,360,477,1,1,1,1,1,1,1,1,1,1,1,k,275,1,1,1,1,1,1,1
+candidate,b,24,647,288,378,1,1,1,1,1,1,1,1,1,1,1,l,266,1,1,1,1,1,1,1
+unaided,c,21,0,568,723,1,1,1,1,1,1,1,1,1,1,1,j,286,1,1,1,1,1,1,1
+candidate,d,29,647,283,376,1,1,1,1,1,1,1,1,1,1,1,n,274,1,1,1,1,1,1,1
+unaided,e,22,0,561,709,1,1,1,1,1,1,1,1,1,1,1,o,287,1,1,1,1,1,1,1
+original,f,27,2803,419,550,1,1,1,1,1,1,1,1,1,1,1,m,273,1,1,1,1,1,1,1
+unaided,g,25,0,591,747,1,1,0,1,1,1,1,1,1,1,1,q,286,1,1,1,1,1,1,1
+original,h,23,2803,426,549,1,1,1,1,1,1,1,1,1,1,1,r,272,1,1,1,1,1,1,1
+candidate,i,28,647,270,372,1,1,1,1,1,1,1,1,1,1,1,p,263,1,1,1,1,1,1,1

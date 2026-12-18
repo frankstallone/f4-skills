@@ -1,0 +1,4 @@
+interface:
+  display_name: "Writing for Agents"
+  short_description: "Write and review skills and project guidance for agents"
+  default_prompt: "Use $writing-for-agents to make these instructions concise while preserving the decisions, exceptions, and checks that matter."

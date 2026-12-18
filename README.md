@@ -14,6 +14,7 @@ Agent skills for software development, design, and writing.
 | [preview-social-image](skills/preview-social-image/SKILL.md) | Create or review social card artwork, [compare link previews](skills/preview-social-image/LINK-PREVIEWS.md) in light and dark themes, or check a profile banner’s crop. |
 | [test-audit](skills/test-audit/SKILL.md) | Assess which regressions a test detects and whether to retain, repair, combine, or remove it. |
 | [typography-scale](skills/typography-scale/SKILL.md) | Choose a starting type scale and check it against real copy at the narrowest supported width. |
+| [writing-for-agents](skills/writing-for-agents/SKILL.md) | Write, shorten, or review skills, AGENTS.md, CLAUDE.md, and product guidance that agents use to make decisions. |
 
 ## Install
 
@@ -40,3 +41,5 @@ Run `git pull --ff-only` in the checkout to update the installed skills. Rerun
 ## Credits
 
 The [test-audit notice](skills/test-audit/LICENSE) credits the OpenClaw Foundation.
+
+[Writing for Agents](skills/writing-for-agents/SKILL.md) draws on [Matt Pocock’s writing-for-agents](https://github.com/mattpocock/skills). See the [evaluation](evals/writing-for-agents/RESULTS.md) for the comparison.

@@ -1,0 +1,1 @@
+{"GET /inventory":"Item","GET /status":"State","GET /jobs":"State","GET /search":"Search","types":{"Item":{"id":"string"},"Search":{"matches":"int"},"State":{"phase":["queued","live"]}}}
