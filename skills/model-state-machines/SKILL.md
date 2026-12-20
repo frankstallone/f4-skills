@@ -1,6 +1,6 @@
 ---
 name: model-state-machines
-description: Audit implicit state machines with TLA+ and EveryState, or set up repeatable local model checks for a repository.
+description: Audit implicit state machines with TLA+, EveryState or TLA-ts, or set up repeatable local model checks for a repository.
 ---
 
 # Model state machines
@@ -61,40 +61,52 @@ If confirmed, only the exact approved version may be sent
 (`OnlyApprovedVersionSent`). A regression would run the real send worker
 after the edit and assert that it makes no delivery attempt until reapproval.
 
-## Write the model
+## Choose a checker and write the model
 
-Deliver a runnable TLA+ module and matching finite EveryState configuration for
-each machine. Model machines together when a shared event or resource determines
-the property. Map each state predicate and action back to the cited evidence.
-Define `Init`, named actions, `Next`, and a stuttering specification over the
-variable tuple. Assign or preserve every variable in each action. Match atomic
-steps to implementation boundaries. If code awaits between a guard and a write,
-allow other enabled events to interleave. Represent an external effect in state
-when a property depends on its occurrence, order, or multiplicity.
+Use [checker guidance](CHECKERS.md) to select EveryState or TLA-ts based on the
+workflow, existing tooling, and the properties to verify. Explain the choice.
+Use either with explicit TLA+; prefer a finite TypeScript model with TLA-ts when
+it makes the contract easier to maintain or can reuse supported pure domain
+logic. Do not require both checkers. Use a matched cross-check when evaluating
+a checker migration or investigating disagreement.
 
-State the safety invariants and progress properties in plain language and TLA+.
-Explain which follow from a contract and which test a hypothesis. Name each
-property in the configuration. Justify every fairness or delivery assumption
-needed for progress.
-For example, a pending job can stay pending forever if its completion event
-never arrives. Check that property antecedents and the transitions they concern
-are reachable under the chosen bounds. List the bounds and omitted behavior.
+Deliver a runnable model, finite bounds, named properties, and replay commands
+for each machine. Model machines together when a shared event or resource
+determines the property. Map each state predicate and action back to source.
+
+For TLA+, define `Init`, named actions, `Next`, and a stuttering specification.
+Assign or preserve every variable in each action. For TypeScript, define explicit
+initial state, bounded actions and named invariants; inspect the generated
+model/configuration to confirm the intended actions and properties were included.
+Match atomic steps to implementation boundaries in either notation. If code
+awaits between a guard and a write, allow other enabled events to interleave.
+Represent an external effect in state when a property depends on its occurrence,
+order, or multiplicity. Abstract unsupported browser, network, and storage
+operations explicitly; do not silently omit them.
+
+State safety and progress properties in plain language and in the model.
+Explain which follow from a contract and which test a hypothesis. Justify each
+fairness or delivery assumption. Check that property antecedents and decisive
+transitions are reachable under the chosen bounds; use intentional failing
+reachability properties or equivalent witnesses when needed. List bounds and
+omitted behavior. A reachable outcome does not prove eventual progress.
 
 ## Check and report
 
-Run EveryState with the repository’s existing launcher where practical. Pin the
-checker version and request JSON output. For example, from the model directory
-with npm and Node 20 or newer, run
+Use the repository's existing launcher where practical, pin the checker version,
+and record the command, configuration, properties, exit code, search completion,
+and property results. Run a known-bad variant and the guarded design against the
+same property and bounds. Require the negative control to fail for that property
+and the guarded case to complete. Keep deadlock detection active when supported;
+allow an explicit stuttering action only at legitimate terminal states in an
+explicit TLA+ model. If the chosen path cannot check a required property, use an
+explicit model or alternate checker that can, or mark it unverified.
 
-```sh
-npm exec --yes --package=everystate@0.3.1 -- everystate -json -config Workflow.cfg Workflow.tla
-```
-
-Keep deadlock detection active. If the whole model can terminate normally,
-enable an explicit stuttering action only at those terminal states. Record the
-command, version, configuration, properties, exit code, and reported status.
-If EveryState is unavailable, encounters an unsupported construct, or stops
-early, deliver the model and replay command and mark affected checks unverified.
+Inspect skipped actions, incomplete searches, unsupported constructs, and
+unexpected results. Never report these as passes. A successful model check is
+not proof that the production code implements the modeled transitions. Pair
+the decisive trace with a real regression at the boundary that matters; describe
+it rather than adding it during a read-only audit.
 
 For each counterexample, give the violated property, initial state, and a short
 sequence of named events with the decisive state changes. For a progress failure,

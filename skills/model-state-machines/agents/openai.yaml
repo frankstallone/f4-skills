@@ -1,4 +1,4 @@
 interface:
   display_name: "Model State Machines"
-  short_description: "Audit state machines or set up local EveryState checks"
-  default_prompt: "Use $model-state-machines to trace implicit state machines in this codebase and check their TLA+ models with EveryState."
+  short_description: "Audit state machines or set up local formal checks"
+  default_prompt: "Use $model-state-machines to trace implicit state machines in this codebase and choose EveryState or TLA-ts to model and verify their behavior."
