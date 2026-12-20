@@ -7,22 +7,21 @@ commands, and agent guidance before choosing paths or a launcher.
 
 1. **Put the model beside the tests.** Use the existing formal-test directory,
    or add a small sibling under the test tree, such as `tests/formal/`.
-   Include the TLA+ module and two finite configurations that check the same
-   named property. Make one configuration exercise a known-good design. Make
-   the other reproduce a specific defect by changing a behavior assumption
+   Select the checker using [checker guidance](CHECKERS.md). Include a runnable
+   model and two bounded cases that check the same named property. Make one
+   case exercise a known-good design and the other reproduce a specific defect by changing a behavior assumption
    or disabling a guard. Keep the property and meaningful input bounds fixed.
    If current code admits the defect, label the good design as proposed.
-2. **Record both expectations.** Associate each model/config pair with its
-   expected result. For example, if `SavedDraftsRetained` says that every
-   saved draft still owns its record, the guarded case expects exit 0 and JSON
-   status `ok`. The overwrite case expects exit 12, status `invariant`, and
-   name `SavedDraftsRetained`. Use the pinned version’s exit code and status
-   for the kind of property under test.
+2. **Record both expectations.** Associate each case with its expected result:
+   completed check or failure of the exact named property. Record the pinned
+   checker’s exit code and status for the kind of property under test; see
+   [checker guidance](CHECKERS.md) for examples. Include a positive reachability
+   witness for the guarded design’s decisive transitions.
 3. **Expose one formal command.** Use the repo’s task runner and runtime to
-   launch the pinned EveryState command from the skill. Adapt the launcher
-   to its package manager or use a version-pinned local binary if available.
-   Resolve model and config paths from the checkout. Compare the process exit
-   code, parsed JSON status, and exact violated property name for each case.
+   launch the chosen version-pinned checker. Adapt the launcher to its package
+   manager or a pinned local binary. Resolve model/config paths from the checkout.
+   Compare the process exit code, checker-specific completion or failure status,
+   and exact violated property name for each case.
    Require both cases to run. Fail the command on an unexpected pass, a different
    property, malformed output, setup error, timeout, or incomplete run. Return
    zero only when both expectations match. This gives future CI the same
