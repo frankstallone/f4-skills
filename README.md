@@ -12,6 +12,7 @@ Agent skills for software development, design, and writing.
 | [model-state-machines](skills/model-state-machines/SKILL.md) | Trace implicit state machines to source lines or set up repeatable local checks with TLA+, EveryState or TLA-ts. |
 | [orwell-writing](skills/orwell-writing/SKILL.md) | Apply Orwell’s rules to draft clearer prose or edit a passage while preserving the author’s voice. |
 | [preview-social-image](skills/preview-social-image/SKILL.md) | Create or review social card artwork, [compare link previews](skills/preview-social-image/LINK-PREVIEWS.md) in light and dark themes, or check a profile banner’s crop. |
+| [prune-ui](skills/prune-ui/SKILL.md) | Find and remove clutter from an app screen while keeping actions available as roles and data change. |
 | [test-audit](skills/test-audit/SKILL.md) | Assess which regressions a test detects and whether to retain, repair, combine, or remove it. |
 | [typography-scale](skills/typography-scale/SKILL.md) | Choose a starting type scale and check it against real copy at the narrowest supported width. |
 | [writing-for-agents](skills/writing-for-agents/SKILL.md) | Write, shorten, or review skills, AGENTS.md, CLAUDE.md, and product guidance that agents use to make decisions. |
@@ -43,3 +44,5 @@ Run `git pull --ff-only` in the checkout to update the installed skills. Rerun
 The [test-audit notice](skills/test-audit/LICENSE) credits the OpenClaw Foundation.
 
 [Writing for Agents](skills/writing-for-agents/SKILL.md) draws on [Matt Pocock’s writing-for-agents](https://github.com/mattpocock/skills). See the [evaluation](evals/writing-for-agents/RESULTS.md) for the comparison.
+
+[Prune UI](skills/prune-ui/SKILL.md) draws on [deslop-ui by gwevans](https://github.com/gwevans/skills/blob/main/skills/deslop-ui/SKILL.md) and [How to unslop your UI by gkurttech](https://x.com/gkurttech/status/2136014514784989589).
