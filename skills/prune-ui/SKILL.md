@@ -11,7 +11,9 @@ Walk through the task with realistic content. Follow project conventions, reuse 
 
 **Read the surrounding content.** In a list titled “Goals,” a “Goal” badge on every row repeats the heading. In search results that mix goals, tasks, and habits, keep the labels so people can tell the items apart.
 
-Cut repetitive eyebrow labels and decorative button icons. Use familiar terms consistently across screens. Trace suspect values to their source so sample data never appears as fact.
+Cut repetitive eyebrow labels, decorative button icons, and symbols that add no meaning. Use familiar terms consistently across screens.
+
+**Verify claims.** Check figures against their sources. Flag unsupported claims and label sample data. Tie live indicators to confirmed activity. Check that they clear when activity ends or updates go stale.
 
 **Try zero, one, and many.** If only zero changes the next step, signal whether work remains. Show counts that clarify a bulk action’s scope or reveal a partial list. If the total is unknown, “View all” can signal more.
 
@@ -29,12 +31,14 @@ On the second pass, consider removing entire sections. Which task would become h
 
 Remove headings, dividers, and navigation that lost their purpose. Group with type and spacing first. Where a heading suffices, remove the box and its extra inset. Keep rows closer together than sections. Remove accents that make equivalent items look different. Reserve prominent badges for exceptions that need attention.
 
+Use the same control for equivalent choices. Distinguish immediate changes from those that require saving.
+
 ## Replay the task
 
 Can people still tell where they are, what they can do, and what changed? Try affected interactions with keyboard and touch where supported. Preserve hit areas, visible focus, warnings, and Undo.
 
 - If a row becomes a link, make that clear before hover. Keep independent controls outside the link.
-- Select and deselect a row at a narrow width. Adjacent controls should stay put.
+- At narrow widths, toggle selection and expand the list. Check that controls stay put and scrollbars leave values readable.
 - Opening an editor should close its menu. Dismissing it should restore focus.
 - Slow the response. Check that placeholders match the layout, loading never looks empty, saved items stay in place, and failures leave a way to recover.
 
