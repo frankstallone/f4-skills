@@ -13,6 +13,11 @@ Run focused baseline checks when feasible. Record the revision or working state,
 commands, results, and any unrun scope. Separate product failures from fixture,
 environment, and infrastructure failures; keep uncertain causes explicit.
 
+When speed or reliability motivates the audit, repeat representative checks on
+the same revision. Record test duration, CI wall time, and how often each
+intermittent failure occurs (for example, 2 of 8 runs). Separate fixture setup,
+test execution, teardown, and CI overhead where the measurements allow.
+
 For a whole-subsystem audit, inventory its tests and group them by the behavior's
 production owner. Account for each test declaration and distinguish table rows
 when their value differs. For a narrow audit, record just the candidates and
@@ -25,6 +30,12 @@ callers, and overlapping tests. Check history when the original reason is unclea
 inspect dependency documentation, types, or source when the finding depends on
 dependency behavior. A source search finds candidates; it does not prove they
 are redundant.
+
+Review recent CI failures and available local failures in scope. Record which
+tests caught confirmed regressions and what went wrong. Before consolidating or
+removing one, show how the retained coverage catches that same defect or verify
+that the requirement has retired. A clean or missing history cannot establish
+redundancy.
 
 Record a compact ledger in the report or working notes:
 
@@ -69,6 +80,11 @@ Investigate baseline failures rather than treating them as deletion candidates.
 Repair product defects within the authorized scope; record unrelated defects as
 follow-ups. Preserve failure evidence instead of weakening assertions or adding
 retries to obtain a passing result.
+
+For speed or reliability changes, repeat the baseline measurements under
+comparable conditions. Compare test duration, CI wall time, and failure frequency.
+If results fall short, identify the remaining bottleneck or the measurement
+needed to locate it. Explain whether further work is justified.
 
 Finish with decisions and their evidence, retained contracts, actual checks and
 results, and remaining risks. Identify any in-scope files or cases not inspected.
